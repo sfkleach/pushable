@@ -3,6 +3,7 @@
 set dotenv-load
 
 # Lists available commands
+[private]
 @default:
     just --list
 
