@@ -5,6 +5,7 @@
 
 import os
 import sys
+import tomllib
 sys.path.insert(0, os.path.abspath('../src'))
 
 # -- Project information -----------------------------------------------------
@@ -13,7 +14,10 @@ sys.path.insert(0, os.path.abspath('../src'))
 project = 'pushable'
 copyright = '2023, Stephen Leach'
 author = 'Stephen Leach'
-release = '0.1.0'
+
+# Take the version from pyproject.toml so that the two cannot drift apart.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pyproject.toml'), 'rb') as f:
+    release = tomllib.load(f)['project']['version']
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
