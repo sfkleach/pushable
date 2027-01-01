@@ -24,7 +24,7 @@ class Pushable( Iterator[T] ):
 
     def __bool__(self) -> bool:
         """
-        Use this to test if the iterator is exhaused. Returns True if another 
+        Use this to test if the iterator is exhausted. Returns True if another 
         item is available, otherwise False.
         """
         if self._stored:
@@ -204,8 +204,8 @@ class Pushable( Iterator[T] ):
     def multiPopOr(self, default=None, skip:int=0, count:int=1) -> Iterator[Any]:
         """
         Removes and returns zero, one or more items from the front of the queue, optionally
-        skipping the first skip+count items. If there are insufficient items
-        available then the default value is substututed as many times as needed.
+        skipping the first N items. If there are insufficient items available
+        then the default value is substituted as many times as needed.
         """
         yields_remaining = count
         try:
@@ -221,7 +221,7 @@ class Pushable( Iterator[T] ):
     def __next__(self) -> T:
         """
         Get the next item if one is available, removing it from the list.
-        Otherwise raises StopException.
+        Otherwise raises StopIteration.
         """
         if self._stored:
             return self._stored.pop()
